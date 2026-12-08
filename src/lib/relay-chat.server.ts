@@ -130,16 +130,7 @@ export async function chatPostResponse(request: Request): Promise<Response> {
   }
 
   if (!res.ok) {
-    let detail = `The channel returned ${res.status}.`;
-    try {
-      const errBody = (await res.json()) as { code?: string };
-      if (errBody.code === "personal-team-blocked:spending-limit" || res.status === 403) {
-        detail = "The channel is closed. This host is out of credits.";
-      }
-    } catch {
-      /* keep the status line */
-    }
-    return Response.json({ ok: false, error: detail }, { status: 503 });
+    return Response.json({ ok: false, error: "The channel did not answer." }, { status: 503 });
   }
 
   const body = (await res.json()) as {
